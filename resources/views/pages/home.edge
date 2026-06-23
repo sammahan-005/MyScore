@@ -1,0 +1,274 @@
+{{--
+  MyScore — Landing Page
+  Charte graphique ENSPY (Polytechnique Yaoundé)
+  Couleurs : Bleu marine #002366 · Or #FFD700
+--}}
+@landingLayout()
+
+  {{-- ================================================================
+       NAVBAR
+       ================================================================ --}}
+  <nav id="navbar" class="navbar ms-navbar py-2">
+    <div class="container">
+      {{-- Logo --}}
+      <a class="navbar-brand" href="/">
+        <span class="brand-icon">MS</span>
+        MyScore
+      </a>
+
+      {{-- Navigation Links --}}
+      <div class="d-flex align-items-center gap-3">
+        @if(auth.user)
+          <a href="/logout" class="nav-link-login">
+            <i class="bi bi-box-arrow-right me-1"></i>Déconnexion
+          </a>
+        @else
+          <a href="/login" id="nav-login" class="nav-link-login">
+            <i class="bi bi-person me-1"></i>Connexion
+          </a>
+        @end
+      </div>
+    </div>
+  </nav>
+
+  {{-- ================================================================
+       HERO SECTION
+       ================================================================ --}}
+  <section id="hero" class="ms-hero">
+    <div class="container">
+      <div class="row align-items-center">
+
+        {{-- Left — Copy --}}
+        <div class="col-lg-6">
+          <h1 class="fade-up">Vos notes, sans les contraintes du campus.</h1>
+
+          <p class="hero-subtitle fade-up">
+            MyScore synchronise vos résultats académiques en toute sécurité
+            pour une consultation immédiate, partout, à tout moment.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 hero-actions fade-up">
+            <a href="/signup" id="cta-primary" class="btn-ms-primary">
+              Commencer <i class="bi bi-arrow-right"></i>
+            </a>
+            <a href="#how-it-works" id="cta-secondary" class="btn-ms-secondary">
+              Comment ça marche <i class="bi bi-chevron-down"></i>
+            </a>
+          </div>
+        </div>
+
+        {{-- Right — Visual card --}}
+        <div class="col-lg-5 offset-lg-1 hero-visual fade-up">
+          <div class="hero-card">
+            {{-- Card header --}}
+            <div class="hero-card-header">
+              <div class="card-avatar">EN</div>
+              <div class="card-info">
+                <h4>Tableau de notes</h4>
+                <span>Semestre 2 — 2025/2026</span>
+              </div>
+              <span class="status-badge">
+                <span class="dot"></span>
+                Synchronisé
+              </span>
+            </div>
+
+            {{-- Mock grade rows --}}
+            <div class="grade-row">
+              <span class="grade-label">Analyse Numérique</span>
+              <span class="grade-value high">16.5 / 20</span>
+            </div>
+            <div class="grade-row">
+              <span class="grade-label">Résistance des Matériaux</span>
+              <span class="grade-value mid">13.0 / 20</span>
+            </div>
+            <div class="grade-row">
+              <span class="grade-label">Programmation C++</span>
+              <span class="grade-value high">17.2 / 20</span>
+            </div>
+            <div class="grade-row">
+              <span class="grade-label">Électrotecinetique</span>
+              <span class="grade-value mid">14.8 / 20</span>
+            </div>
+            <div class="grade-row">
+              <span class="grade-label">Probabilités & Statistiques</span>
+              <span class="grade-value high">15.5 / 20</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  {{-- ================================================================
+       SECTION : COMMENT ÇA MARCHE
+       ================================================================ --}}
+  <section id="how-it-works" class="ms-section ms-steps">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="ms-section-title fade-up">Comment ça marche</h2>
+        <p class="ms-section-subtitle fade-up">
+          Trois étapes simples pour ne plus jamais dépendre du Wi-Fi du campus.
+        </p>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+
+        {{-- Étape 1 --}}
+        <div class="col-md-4 fade-up" style="position: relative;">
+          <div class="step-card">
+            <span class="step-number">1</span>
+            <div class="step-icon">
+              <i class="bi bi-arrow-repeat"></i>
+            </div>
+            <h3>Synchronisation locale</h3>
+            <p>
+              Connecte-toi une première fois sur MyScore, paye ton abonnement.MyScore récupère automatiquement tes notes depuis la plateforme officielle.
+            </p>
+          </div>
+          <span class="step-connector"><i class="bi bi-chevron-right"></i></span>
+        </div>
+
+        {{-- Étape 2 --}}
+        <div class="col-md-4 fade-up" style="position: relative;">
+          <div class="step-card">
+            <span class="step-number">2</span>
+            <div class="step-icon">
+              <i class="bi bi-shield-lock"></i>
+            </div>
+            <h3>Chiffrement</h3>
+            <p>
+              Tes identifiants et tes données sont chiffrés de bout en bout
+              avant d'être stockés de manière sécurisée.
+            </p>
+          </div>
+          <span class="step-connector"><i class="bi bi-chevron-right"></i></span>
+        </div>
+
+        {{-- Étape 3 --}}
+        <div class="col-md-4 fade-up">
+          <div class="step-card">
+            <span class="step-number">3</span>
+            <div class="step-icon">
+              <i class="bi bi-globe2"></i>
+            </div>
+            <h3>Accès en ligne</h3>
+            <p>
+              Consulte tes résultats depuis n'importe où, à tout moment,
+              même sans être connecté au réseau du campus.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  {{-- ================================================================
+       SECTION : SÉCURITÉ
+       ================================================================ --}}
+  <section id="security" class="ms-section ms-security">
+    <div class="container">
+      <div class="row align-items-center">
+
+        {{-- Left — Security features --}}
+        <div class="col-lg-7 fade-up">
+          <h2 class="ms-section-title mb-2">Ta vie privée, notre priorité.</h2>
+          <p class="ms-section-subtitle mb-5" style="margin-left: 0;">
+            MyScore a été conçu par des étudiants, pour des étudiants.
+            Aucun compromis sur la sécurité de tes données.
+          </p>
+
+          <div class="security-feature">
+            <div class="security-icon">
+              <i class="bi bi-lock"></i>
+            </div>
+            <div>
+              <h4>Chiffrement AES-256</h4>
+              <p>
+                Tes identifiants sont chiffrés avec le même standard utilisé
+                par les banques. Personne — pas même nous — ne peut les lire.
+              </p>
+            </div>
+          </div>
+
+          <div class="security-feature">
+            <div class="security-icon">
+              <i class="bi bi-eye-slash"></i>
+            </div>
+            <div>
+              <h4>Zéro collecte de données</h4>
+              <p>
+                Nous ne vendons rien, nous ne traquons rien. MyScore est un outil,
+                pas une plateforme publicitaire.
+              </p>
+            </div>
+          </div>
+
+          <div class="security-feature">
+            <div class="security-icon">
+              <i class="bi bi-code-slash"></i>
+            </div>
+            <div>
+              <h4>Transparence totale</h4>
+              <p>
+                Le code source est ouvert et auditable. Tu peux vérifier
+                par toi-même comment tes données sont traitées.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {{-- Right — Visual --}}
+        <div class="col-lg-4 offset-lg-1 security-visual fade-up">
+          <div class="lock-graphic">
+            <i class="bi bi-shield-check"></i>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  {{-- ================================================================
+       FOOTER
+       ================================================================ --}}
+  <footer class="ms-footer">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <span>&copy; {{ new Date().getFullYear() }} MyScore — Fait avec <i class="bi bi-heart-fill" style="color: var(--ms-gold); font-size: 0.7rem;"></i> à l'ENSPY</span>
+        
+      </div>
+    </div>
+  </footer>
+
+  {{-- ================================================================
+       SCRIPTS — Scroll animations + Navbar shadow
+       ================================================================ --}}
+  <script>
+    // Intersection Observer — fade-up animation on scroll
+    document.addEventListener('DOMContentLoaded', () => {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+
+      document.querySelectorAll('.fade-up').forEach((el) => observer.observe(el));
+
+      // Navbar shadow on scroll
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 10);
+      });
+    });
+  </script>
+
+@end

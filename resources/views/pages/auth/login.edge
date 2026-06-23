@@ -1,0 +1,87 @@
+@landingLayout()
+
+  {{-- ================================================================
+       NAVBAR
+       ================================================================ --}}
+  <nav id="navbar" class="navbar ms-navbar py-2">
+    <div class="container">
+      {{-- Logo --}}
+      <a class="navbar-brand" href="/">
+        <span class="brand-icon">MS</span>
+        MyScore
+      </a>
+
+      {{-- Navigation Links --}}
+      <div class="d-flex align-items-center gap-3">
+        <a href="/signup" id="nav-signup" class="nav-link-login">
+          <i class="bi bi-person-plus me-1"></i>Inscription
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  {{-- Flash Alerts --}}
+  @include('partials/flash_alerts')
+
+  {{-- ================================================================
+       AUTH SECTION
+       ================================================================ --}}
+  <section class="ms-auth-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-5">
+          
+          <div class="auth-card fade-up visible">
+            {{-- Card header --}}
+            <div class="text-center mb-4">
+              <span class="brand-icon-large mb-3">MS</span>
+              <h2 class="ms-auth-title">Connexion</h2>
+              <p class="ms-auth-subtitle">Entrez vos identifiants pour accéder à votre espace MyScore.</p>
+            </div>
+
+            {{-- Form --}}
+            @form({ route: 'session.store', method: 'POST' })
+              <div class="ms-form-group">
+                @field.root({ name: 'email' })
+                  @!field.label({ text: 'Adresse email', class: 'ms-form-label' })
+                  @!input.control({ type: 'email', class: 'ms-form-control', placeholder: 'exemple@enspy.cm' })
+                  @!field.error({ class: 'ms-form-error' })
+                @end
+              </div>
+
+              <div class="ms-form-group">
+                @field.root({ name: 'password' })
+                  @!field.label({ text: 'Mot de passe', class: 'ms-form-label' })
+                  @!input.control({ type: 'password', class: 'ms-form-control', placeholder: '••••••••' })
+                  @!field.error({ class: 'ms-form-error' })
+                @end
+              </div>
+
+              <div class="pt-2">
+                @!button({ text: 'Se connecter', type: 'submit', class: 'btn-ms-primary w-100' })
+              </div>
+            @end
+
+            {{-- Auth card footer --}}
+            <div class="ms-auth-footer">
+              Nouveau sur MyScore ? <a href="/signup">Créer un compte</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{-- ================================================================
+       FOOTER
+       ================================================================ --}}
+  <footer class="ms-footer">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <span>&copy; {{ new Date().getFullYear() }} MyScore — Fait avec <i class="bi bi-heart-fill" style="color: var(--ms-gold); font-size: 0.7rem;"></i> à l'ENSPY</span>
+      </div>
+    </div>
+  </footer>
+
+@end
