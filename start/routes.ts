@@ -11,7 +11,12 @@ import { middleware } from '#start/kernel'
 import { controllers } from '#generated/controllers'
 import router from '@adonisjs/core/services/router'
 
-router.on('/').render('pages/home').as('home')
+router.get('/', async ({ auth, response, view }) => {
+  if (await auth.check()) {
+    return response.redirect().toRoute('dashboard')
+  }
+  return view.render('pages/home')
+}).as('home')
 
 router
   .group(() => {
@@ -25,6 +30,8 @@ router
 
 router
   .group(() => {
-    router.post('logout', [controllers.Session, 'destroy'])
+    router.get('dashboard', [controllers.Dashboard, 'index']).as('dashboard')
+    router.get('logout', [controllers.Session, 'destroy']).as('session.destroy.get')
+    router.post('logout', [controllers.Session, 'destroy']).as('session.destroy')
   })
   .use(middleware.auth())

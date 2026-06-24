@@ -18,11 +18,20 @@ export default class SessionController {
    * Authenticate user credentials and create a new session
    */
   async store({ request, auth, response }: HttpContext) {
-    const { email, password } = request.all()
-    const user = await User.verifyCredentials(email, password)
+    const { matricule, password } = request.all()
+
+    const crypto = await import('node:crypto')
+    const env = await import('#start/env')
+
+    const matriculeHash = crypto.default
+      .createHmac('sha256', env.default.get('BLIND_INDEX_KEY', 'default_secret'))
+      .update(matricule)
+      .digest('hex')
+
+    const user = await User.verifyCredentials(matriculeHash, password)
 
     await auth.use('web').login(user)
-    response.redirect().toRoute('home')
+    response.redirect().toRoute('dashboard')
   }
 
   /**

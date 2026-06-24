@@ -42,17 +42,9 @@
             {{-- Form --}}
             @form({ route: 'new_account.store', method: 'POST' })
               <div class="ms-form-group">
-                @field.root({ name: 'fullName' })
-                  @!field.label({ text: 'Nom complet', class: 'ms-form-label' })
-                  @!input.control({ class: 'ms-form-control', placeholder: 'Jean Dupont' })
-                  @!field.error({ class: 'ms-form-error' })
-                @end
-              </div>
-
-              <div class="ms-form-group">
-                @field.root({ name: 'email' })
-                  @!field.label({ text: 'Adresse email', class: 'ms-form-label' })
-                  @!input.control({ type: 'email', autocomplete: 'email', class: 'ms-form-control', placeholder: 'jean.dupont@enspy.cm' })
+                @field.root({ name: 'matricule' })
+                  @!field.label({ text: 'Matricule', class: 'ms-form-label' })
+                  @!input.control({ class: 'ms-form-control', placeholder: '22U2000' })
                   @!field.error({ class: 'ms-form-error' })
                 @end
               </div>

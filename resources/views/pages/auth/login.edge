@@ -42,9 +42,9 @@
             {{-- Form --}}
             @form({ route: 'session.store', method: 'POST' })
               <div class="ms-form-group">
-                @field.root({ name: 'email' })
-                  @!field.label({ text: 'Adresse email', class: 'ms-form-label' })
-                  @!input.control({ type: 'email', class: 'ms-form-control', placeholder: 'exemple@enspy.cm' })
+                @field.root({ name: 'matricule' })
+                  @!field.label({ text: 'Matricule', class: 'ms-form-label' })
+                  @!input.control({ type: 'text', class: 'ms-form-control', placeholder: '22U2000' })
                   @!field.error({ class: 'ms-form-error' })
                 @end
               </div>

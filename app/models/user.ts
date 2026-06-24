@@ -1,24 +1,39 @@
 import { UserSchema } from '#database/schema'
 import hash from '@adonisjs/core/services/hash'
+import encryption from '@adonisjs/core/services/encryption'
 import { compose } from '@adonisjs/core/helpers'
 import { withAuthFinder } from '@adonisjs/auth/mixins/lucid'
+import { column, beforeSave } from '@adonisjs/lucid/orm'
+import crypto from 'node:crypto'
+import env from '#start/env'
 
 /**
  * User model represents a user in the application.
  * It extends UserSchema and includes authentication capabilities
  * through the withAuthFinder mixin.
  */
-export default class User extends compose(UserSchema, withAuthFinder(hash)) {
+export default class User extends compose(UserSchema, withAuthFinder(hash, { uids: ['matriculeHash'] })) {
+  @column({
+    prepare: (value: string) => encryption.encrypt(value),
+    consume: (value: string | null) => value ? encryption.decrypt(value) : value,
+  })
+  declare matricule: string
+
+  @beforeSave()
+  static async setMatriculeHash(user: User) {
+    if (user.$dirty.matricule) {
+      user.matriculeHash = crypto
+        .createHmac('sha256', env.get('BLIND_INDEX_KEY', 'default_secret'))
+        .update(user.matricule)
+        .digest('hex')
+    }
+  }
+
   /**
-   * Get the user's initials from their full name or email.
-   * Returns the first letter of first and last name if available,
-   * otherwise returns the first two characters of the email username.
+   * Get the user's initials from their matricule.
+   * Returns the first two characters of the matricule.
    */
   get initials() {
-    const [first, last] = this.fullName ? this.fullName.split(' ') : this.email.split('@')
-    if (first && last) {
-      return `${first.charAt(0)}${last.charAt(0)}`.toUpperCase()
-    }
-    return `${first.slice(0, 2)}`.toUpperCase()
+    return this.matricule ? this.matricule.slice(0, 2).toUpperCase() : 'US'
   }
 }
