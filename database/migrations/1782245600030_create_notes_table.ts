@@ -8,6 +8,7 @@ export default class extends BaseSchema {
       table.increments('id')
       table.integer('user_id').unsigned().references('id').inTable('users').onDelete('cascade').onUpdate('cascade')
       table.string('semestre')
+      table.string('annee_academique')
       table.string('code_UE')
       table.string('nom_UE')
       table.decimal('note',5,3).defaultTo(0)

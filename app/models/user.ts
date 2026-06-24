@@ -14,7 +14,7 @@ import env from '#start/env'
  */
 export default class User extends compose(UserSchema, withAuthFinder(hash, { uids: ['matriculeHash'] })) {
   @column({
-    prepare: (value: string) => encryption.encrypt(value),
+    prepare: (value: string) => encryption.encrypt(value.trim().toUpperCase()),
     consume: (value: string | null) => value ? encryption.decrypt(value) : value,
   })
   declare matricule: string
@@ -24,7 +24,7 @@ export default class User extends compose(UserSchema, withAuthFinder(hash, { uid
     if (user.$dirty.matricule) {
       user.matriculeHash = crypto
         .createHmac('sha256', env.get('BLIND_INDEX_KEY', 'default_secret'))
-        .update(user.matricule)
+        .update(user.matricule.trim().toUpperCase())
         .digest('hex')
     }
   }

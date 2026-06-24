@@ -49,15 +49,30 @@
             {{-- Notes --}}
             @if(notes.length > 0)
               @each(note in notes)
-                <div class="grade-row">
-                  <span class="grade-label">{{ note.nomUe }} ({{ note.codeUe }})</span>
-                  @if(note.note >= 15)
-                    <span class="grade-value high">{{ note.note }} / 20</span>
-                  @elseif(note.note >= 12)
-                    <span class="grade-value mid">{{ note.note }} / 20</span>
-                  @else
-                    <span class="grade-value" style="color: var(--bs-danger)">{{ note.note }} / 20</span>
-                  @end
+                <div class="grade-row flex-column align-items-start gap-1">
+                  <div class="d-flex w-100 justify-content-between align-items-center">
+                    <span class="grade-label fw-bold" style="color: var(--ms-navy);">{{ note.nomUe }} ({{ note.codeUe }})</span>
+                    @if(note.note >= 15)
+                      <span class="grade-value high">{{ note.note }} / 20</span>
+                    @elseif(note.note >= 12)
+                      <span class="grade-value mid">{{ note.note }} / 20</span>
+                    @elseif(note.note !== null)
+                      <span class="grade-value" style="color: var(--bs-danger)">{{ note.note }} / 20</span>
+                    @else
+                      <span class="grade-value" style="color: var(--ms-gray-400)">-- / 20</span>
+                    @end
+                  </div>
+                  <div class="d-flex gap-3 text-muted" style="font-size: 0.85rem; padding-left: 2px;">
+                    @if(note.cc !== null)
+                      <span><span class="badge bg-light text-dark border">CC: {{ note.cc }}</span></span>
+                    @end
+                    @if(note.ee !== null)
+                      <span><span class="badge bg-light text-dark border">SN (EE): {{ note.ee }}</span></span>
+                    @end
+                    @if(note.proj !== null)
+                      <span><span class="badge bg-light text-dark border">PROJ: {{ note.proj }}</span></span>
+                    @end
+                  </div>
                 </div>
               @end
             @else

@@ -35,3 +35,7 @@ router
     router.post('logout', [controllers.Session, 'destroy']).as('session.destroy')
   })
   .use(middleware.auth())
+
+const SyncController = () => import('#controllers/sync_controller')
+router.get('/api/sync/targets', [SyncController, 'targets']).as('api.sync.targets')
+router.post('/api/sync', [SyncController, 'store']).as('api.sync')
