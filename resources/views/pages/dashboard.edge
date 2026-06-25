@@ -11,11 +11,17 @@
       {{-- Logo --}}
       <a class="navbar-brand" href="/">
         <span class="brand-icon">MS</span>
-        MyScore
+        <span class="d-none d-sm-inline">MyScore</span>
       </a>
 
       {{-- Navigation Links --}}
       <div class="d-flex align-items-center gap-3">
+        @if(subscription && subscription.endDate)
+          <span class="text-muted" style="font-size: 0.85rem; font-weight: 500;">
+            <i class="bi bi-calendar-check me-1" style="color: var(--ms-navy);"></i>
+            <span class="d-none d-sm-inline">Abonné jusqu'au </span><span class="fw-semibold" style="color: var(--ms-navy);">{{ subscription.endDate.toFormat('dd/MM/yyyy') }}</span>
+          </span>
+        @end
         <a href="/logout" class="nav-link-login">
           <i class="bi bi-box-arrow-right me-1"></i>Déconnexion
         </a>
@@ -40,44 +46,66 @@
                 <h4>Tableau de notes</h4>
                 <span>{{ auth.user.matricule }}</span>
               </div>
-              <span class="status-badge">
-                <span class="dot"></span>
-                Synchronisé
-              </span>
+              @if(notes.length > 0)
+                <span class="status-badge" style="color: var(--ms-green);">
+                  <span class="dot"></span>
+                  Synchronisé
+                </span>
+              @else
+                <span class="status-badge" style="color: var(--ms-red);">
+                  <span class="dot"></span>
+                  Non synchronisé
+                </span>
+              @end
+            </div>
+
+            {{-- Sync Info Notice --}}
+            <div class="d-flex align-items-start gap-2 mb-4 p-3 rounded" style="background-color: rgba(0, 35, 102, 0.05); color: var(--ms-navy); border-left: 4px solid var(--ms-gold); font-size: 0.85rem; text-align: left;">
+              <i class="bi bi-info-circle-fill" style="font-size: 1.1rem; color: var(--ms-navy); margin-top: -2px;"></i>
+              <div>
+                Les notes publiées sur le portail officiel de l'école peuvent mettre <strong>1 à 2 heures</strong> avant d'être synchronisées et d'apparaître sur MyScore.
+              </div>
             </div>
 
             {{-- Notes --}}
             @if(notes.length > 0)
+
               @each(note in notes)
-                <div class="grade-row flex-column align-items-start gap-1">
-                  <div class="d-flex w-100 justify-content-between align-items-center">
-                    <span class="grade-label fw-bold" style="color: var(--ms-navy);">{{ note.nomUe }} ({{ note.codeUe }})</span>
-                    @if(note.note >= 15)
-                      <span class="grade-value high">{{ note.note }} / 20</span>
-                    @elseif(note.note >= 12)
-                      <span class="grade-value mid">{{ note.note }} / 20</span>
-                    @elseif(note.note !== null)
-                      <span class="grade-value" style="color: var(--bs-danger)">{{ note.note }} / 20</span>
-                    @else
-                      <span class="grade-value" style="color: var(--ms-gray-400)">-- / 20</span>
-                    @end
+                @if(note.note || note.cc || note.ee || note.proj)
+                  <div class="grade-row flex-column align-items-start gap-1">
+                    <div class="d-flex w-100 justify-content-between align-items-center">
+                      <span class="grade-label fw-bold" style="color: var(--ms-navy);">{{ note.nomUe }} ({{ note.codeUe }}) - {{ note.semestre }} - {{note.anneeAcademique}}</span>
+                      @if(note.note >= 15)
+                        <span class="grade-value high">{{ note.note }} / 20</span>
+                      @elseif(note.note >= 12)
+                        <span class="grade-value mid">{{ note.note }} / 20</span>
+                      @elseif(note.note !== null)
+                        <span class="grade-value" style="color: var(--bs-danger)">{{ note.note }} / 20</span>
+                      @else
+                        <span class="grade-value" style="color: var(--ms-gray-400)">-- / 20</span>
+                      @end
+                    </div>
+                    <div class="d-flex gap-3 text-muted" style="font-size: 0.85rem; padding-left: 2px;">
+                      @if(note.cc !== null)
+                        <span><span class="badge bg-light text-dark border">CC: {{ note.cc }}</span></span>
+                      @end
+                      @if(note.ee !== null)
+                        <span><span class="badge bg-light text-dark border">SN (EE): {{ note.ee }}</span></span>
+                      @end
+                      @if(note.proj !== null)
+                        <span><span class="badge bg-light text-dark border">PROJ: {{ note.proj }}</span></span>
+                      @end
+                    </div>
                   </div>
-                  <div class="d-flex gap-3 text-muted" style="font-size: 0.85rem; padding-left: 2px;">
-                    @if(note.cc !== null)
-                      <span><span class="badge bg-light text-dark border">CC: {{ note.cc }}</span></span>
-                    @end
-                    @if(note.ee !== null)
-                      <span><span class="badge bg-light text-dark border">SN (EE): {{ note.ee }}</span></span>
-                    @end
-                    @if(note.proj !== null)
-                      <span><span class="badge bg-light text-dark border">PROJ: {{ note.proj }}</span></span>
-                    @end
-                  </div>
-                </div>
+                @end
               @end
             @else
-              <div class="text-center py-4" style="color: #666;">
-                <p>Aucune note trouvée.</p>
+              <div class="text-center py-5" style="color: #666;">
+                <i class="bi bi-cloud-arrow-down" style="font-size: 2.5rem; color: var(--ms-navy); opacity: 0.7;"></i>
+                <h5 class="mt-3 fw-bold" style="color: var(--ms-navy);">Aucune note pour le moment</h5>
+                <p class="small text-muted px-4" style="max-width: 480px; margin: 0 auto;">
+                  Votre première synchronisation est en cours ou vos notes n'ont pas encore été publiées sur le portail. Les données peuvent mettre <strong>1 à 2 heures</strong> avant d'apparaître ici.
+                </p>
               </div>
             @end
 

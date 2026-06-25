@@ -8,6 +8,9 @@
   --gray-8: oklch(37.1% 0 0);
   --gray-10: oklch(26.9% 0 0);
   --gray-12: oklch(14.5% 0 0);
+  
+  --ms-green: #00a63e;
+  --ms-red: #fb2c36;
 }
 
 * {
@@ -233,4 +236,26 @@ button:hover {
   to {
     transform: scale(1);
   }
+}
+
+/* Status Badge */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  /* Dynamically sets the background to 10% opacity of the current text color */
+  background-color: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.status-badge .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: currentColor;
+  box-shadow: 0 0 6px currentColor; /* Subtle glow effect */
 }

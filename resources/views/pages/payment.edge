@@ -1,0 +1,125 @@
+{{--
+  MyScore — Payment Page
+--}}
+@landingLayout()
+
+  {{-- NAVBAR --}}
+  <nav id="navbar" class="navbar ms-navbar py-2">
+    <div class="container">
+      <a class="navbar-brand" href="/">
+        <span class="brand-icon">MS</span>
+        MyScore
+      </a>
+      <div class="d-flex align-items-center gap-3">
+        <a href="/logout" class="nav-link-login">
+          <i class="bi bi-box-arrow-right me-1"></i>Déconnexion
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  {{-- PAYMENT FORM SECTION --}}
+  <section id="payment" class="ms-hero" style="min-height: 80vh; display: flex; align-items: center; padding-top: 100px;">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-8 fade-up">
+          
+          {{-- Error Display --}}
+          @if(flashMessages.has('errors.message'))
+            <div class="alert alert-danger mb-3 border-0 shadow-sm" style="border-radius: 8px;">
+              {{ flashMessages.get('errors.message') }}
+            </div>
+          @endif
+
+          <div class="hero-card p-4 p-md-5">
+            <div class="text-center mb-4">
+              <div class="d-inline-flex align-items-center justify-content-center bg-light rounded-circle mb-3" style="width: 60px; height: 60px; color: var(--ms-gold); border: 2px solid var(--ms-navy);">
+                <i class="bi bi-wallet2" style="font-size: 1.8rem;"></i>
+              </div>
+              <h3 style="color: var(--ms-navy); font-weight: 700;">Abonnement Premium</h3>
+              <p class="text-muted small">Accédez à vos notes n'importe où, n'importe quand.</p>
+            </div>
+
+            {{-- Price Badge --}}
+            <div class="text-center p-3 mb-4 rounded-3" style="background-color: rgba(0, 35, 102, 0.05); border: 1px dashed var(--ms-navy);">
+              <span class="text-muted d-block small">Tarif unique</span>
+              <span class="display-6 fw-bold" style="color: var(--ms-navy);">100 FCFA</span>
+              <span class="text-muted"> / mois</span>
+            </div>
+
+            <form action="{{ route('payment.charge') }}" method="POST" class="needs-validation">
+              {{ csrfField() }}
+
+
+
+              {{-- Phone Number --}}
+              <div class="mb-4">
+                <label for="customer_phone" class="form-label fw-semibold" style="color: var(--ms-navy);">Numéro de téléphone</label>
+                <div class="input-group">
+                  <span class="input-group-text border-2 bg-light fw-bold" style="border-radius: 8px 0 0 8px;">+237</span>
+                  <input 
+                    type="tel" 
+                    name="customer_phone" 
+                    id="customer_phone" 
+                    class="form-control border-2" 
+                    placeholder="6XXXXXXXX" 
+                    pattern="[0-9]{9}"
+                    title="Entrez un numéro camerounais à 9 chiffres"
+                    style="border-radius: 0 8px 8px 0;"
+                    required
+                  />
+                </div>
+                <div class="form-text text-muted small mb-2">
+                  Un push USSD sera envoyé sur votre téléphone pour confirmer le débit.
+                </div>
+                <div class="d-flex align-items-start gap-2 p-2 rounded bg-light text-muted mb-2" style="font-size: 0.75rem; border-left: 3px solid var(--ms-gold); text-align: left;">
+                  <i class="bi bi-info-circle-fill" style="color: var(--ms-navy);"></i>
+                  <span>Une fois le paiement validé, la première synchronisation de vos notes peut prendre <strong>1 à 2 heures</strong>.</span>
+                </div>
+              </div>
+
+              {{-- Action button --}}
+              <button type="submit" class="btn btn-ms-primary w-100 py-3 d-flex align-items-center justify-content-center gap-2 border-0 fw-bold shadow" style="border-radius: 8px; background-color: var(--ms-navy); color: #fff;">
+                <span>Payer 100 FCFA</span>
+                <i class="bi bi-shield-lock-fill"></i>
+              </button>
+            </form>
+          </div>
+
+          <div class="text-center mt-3">
+            <a href="/" class="text-decoration-none small" style="color: var(--ms-navy);">
+              <i class="bi bi-arrow-left me-1"></i>Retourner à l'accueil
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{-- FOOTER --}}
+  <footer class="ms-footer">
+    <div class="container text-center">
+      <span>&copy; {{ new Date().getFullYear() }} MyScore — Fait avec <i class="bi bi-heart-fill" style="color: var(--ms-gold); font-size: 0.7rem;"></i> à l'ENSPY</span>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Intersection Observer — fade-up animation
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      document.querySelectorAll('.fade-up').forEach((el) => observer.observe(el));
+    });
+  </script>
+
+@end

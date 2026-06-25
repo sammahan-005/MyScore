@@ -30,7 +30,14 @@ router
 
 router
   .group(() => {
-    router.get('dashboard', [controllers.Dashboard, 'index']).as('dashboard')
+    router.get('dashboard', [controllers.Dashboard, 'index']).as('dashboard').use(middleware.subscription())
+    
+    // Payment routes
+    router.get('payment', [controllers.Payment, 'show']).as('payment')
+    router.post('payment', [controllers.Payment, 'charge']).as('payment.charge')
+    router.get('payment/pending', [controllers.Payment, 'pending']).as('payment.pending')
+    router.get('payment/status/:id', [controllers.Payment, 'checkStatus']).as('payment.status')
+
     router.get('logout', [controllers.Session, 'destroy']).as('session.destroy.get')
     router.post('logout', [controllers.Session, 'destroy']).as('session.destroy')
   })

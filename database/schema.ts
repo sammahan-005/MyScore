@@ -47,6 +47,50 @@ export class NoteSchema extends BaseModel {
   declare userId: number | null
 }
 
+export class PaymentSchema extends BaseModel {
+  static $columns = ['amount', 'createdAt', 'currency', 'id', 'paymentMethod', 'status', 'subscriptionId', 'transactionReference', 'updatedAt', 'userId'] as const
+  $columns = PaymentSchema.$columns
+  @column()
+  declare amount: number
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare currency: string
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare paymentMethod: string | null
+  @column()
+  declare status: string
+  @column()
+  declare subscriptionId: number | null
+  @column()
+  declare transactionReference: string | null
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: number | null
+}
+
+export class SubscriptionSchema extends BaseModel {
+  static $columns = ['createdAt', 'endDate', 'id', 'startDate', 'status', 'updatedAt', 'userId'] as const
+  $columns = SubscriptionSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column.dateTime()
+  declare endDate: DateTime | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column.dateTime()
+  declare startDate: DateTime | null
+  @column()
+  declare status: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: number | null
+}
+
 export class UserSchema extends BaseModel {
   static $columns = ['createdAt', 'id', 'matricule', 'matriculeHash', 'password', 'updatedAt'] as const
   $columns = UserSchema.$columns

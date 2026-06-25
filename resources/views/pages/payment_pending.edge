@@ -1,0 +1,189 @@
+{{--
+  MyScore — Payment Pending Page
+--}}
+@landingLayout()
+
+  {{-- NAVBAR --}}
+  <nav id="navbar" class="navbar ms-navbar py-2">
+    <div class="container">
+      <a class="navbar-brand" href="/">
+        <span class="brand-icon">MS</span>
+        MyScore
+      </a>
+      <div class="d-flex align-items-center gap-3">
+        <a href="/logout" class="nav-link-login">
+          <i class="bi bi-box-arrow-right me-1"></i>Déconnexion
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  {{-- PENDING PAGE SECTION --}}
+  <section id="payment-pending" class="ms-hero" style="min-height: 80vh; display: flex; align-items: center; padding-top: 100px;">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8 fade-up">
+          
+          <div class="hero-card p-4 p-md-5 text-center">
+            
+            {{-- Status Screen (Pending) --}}
+            <div id="status-pending">
+              <div class="spinner-border text-primary mb-4" role="status" style="width: 4rem; height: 4rem; border-width: 0.35em; color: var(--ms-navy) !important;">
+                <span class="visually-hidden">Chargement...</span>
+              </div>
+
+              <h3 style="color: var(--ms-navy); font-weight: 700;">Validation en cours...</h3>
+              <p class="lead mb-4">Veuillez consulter votre téléphone mobile.</p>
+
+              <div class="alert alert-warning border-0 shadow-sm p-4 text-start mb-4" style="border-radius: 8px; background-color: rgba(255, 215, 0, 0.1); border-left: 5px solid var(--ms-gold) !important;">
+                <h5 class="fw-bold mb-2 text-dark" style="color: var(--ms-navy) !important;">📌 Instructions :</h5>
+                <ol class="mb-0 text-dark small" style="line-height: 1.6;">
+                  <li>Une invite de paiement (Push USSD) a été envoyée sur votre numéro.</li>
+                  <li>Saisissez votre code PIN secret sur votre téléphone pour autoriser le débit de <strong>100 FCFA</strong>.</li>
+                  <li>Une fois validé, cette page se mettra à jour automatiquement.</li>
+                </ol>
+              </div>
+
+              <p class="text-muted small">
+                Vous n'avez pas reçu le push ? Vérifiez votre réseau ou <a href="/payment" class="text-decoration-underline">réessayez</a>.
+              </p>
+            </div>
+
+            {{-- Status Screen (Success) --}}
+            <div id="status-success" class="d-none">
+              <div class="d-inline-flex align-items-center justify-content-center bg-success text-white rounded-circle mb-4" style="width: 70px; height: 70px; box-shadow: 0 0 15px rgba(25, 135, 84, 0.4);">
+                <i class="bi bi-check-lg" style="font-size: 2.5rem;"></i>
+              </div>
+              <h3 class="text-success fw-bold">Paiement réussi !</h3>
+              <p class="lead">Votre abonnement de 30 jours est maintenant actif.</p>
+              <div class="spinner-border spinner-border-sm text-muted mt-2" role="status"></div>
+              <p class="text-muted small mt-2">Redirection vers votre tableau de bord...</p>
+            </div>
+
+            {{-- Status Screen (Failed) --}}
+            <div id="status-failed" class="d-none">
+              <div class="d-inline-flex align-items-center justify-content-center bg-danger text-white rounded-circle mb-4" style="width: 70px; height: 70px; box-shadow: 0 0 15px rgba(220, 53, 69, 0.4);">
+                <i class="bi bi-x-lg" style="font-size: 2.2rem;"></i>
+              </div>
+              <h3 class="text-danger fw-bold">Paiement échoué</h3>
+              <p class="lead mb-4">La transaction a été rejetée ou a expiré.</p>
+              <div class="d-flex gap-3 justify-content-center">
+                <a href="/payment" class="btn-ms-primary px-4 py-2 border-0 fw-bold shadow text-white" style="border-radius: 8px; background-color: var(--ms-navy); text-decoration: none;">
+                  Réessayer
+                </a>
+                <a href="/" class="btn btn-outline-secondary px-4 py-2" style="border-radius: 8px;">
+                  Accueil
+                </a>
+              </div>
+            </div>
+
+            {{-- Fallback Manual Check Button --}}
+            <div id="manual-check-container" class="mt-4 border-top pt-3">
+              <button id="btn-manual-check" class="btn btn-outline-primary btn-sm" style="border-radius: 8px; color: var(--ms-navy); border-color: var(--ms-navy);">
+                Vérifier manuellement
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{-- FOOTER --}}
+  <footer class="ms-footer">
+    <div class="container text-center">
+      <span>&copy; {{ new Date().getFullYear() }} MyScore — Fait avec <i class="bi bi-heart-fill" style="color: var(--ms-gold); font-size: 0.7rem;"></i> à l'ENSPY</span>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Intersection Observer — fade-up animation
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      document.querySelectorAll('.fade-up').forEach((el) => observer.observe(el));
+
+      // Polling Logic
+      const transactionId = '{{ transactionId }}';
+      const checkUrl = `/payment/status/${transactionId}`;
+
+      const pendingScreen = document.getElementById('status-pending');
+      const successScreen = document.getElementById('status-success');
+      const failedScreen = document.getElementById('status-failed');
+      const manualCheckBtn = document.getElementById('btn-manual-check');
+
+      let pollingInterval;
+
+      function checkPaymentStatus() {
+        fetch(checkUrl)
+          .then(res => res.json())
+          .then(data => {
+            if (data.status === 'SUCCESSFUL') {
+              clearInterval(pollingInterval);
+              pendingScreen.classList.add('d-none');
+              failedScreen.classList.add('d-none');
+              successScreen.classList.remove('d-none');
+              document.getElementById('manual-check-container').classList.add('d-none');
+              
+              // Redirect to dashboard after a short delay
+              setTimeout(() => {
+                window.location.href = '/dashboard';
+              }, 2000);
+            } else if (data.status === 'FAILED') {
+              clearInterval(pollingInterval);
+              pendingScreen.classList.add('d-none');
+              successScreen.classList.add('d-none');
+              failedScreen.classList.remove('d-none');
+            }
+          })
+          .catch(err => {
+            console.error('Error polling status:', err);
+          });
+      }
+
+      // Start polling every 3 seconds
+      pollingInterval = setInterval(checkPaymentStatus, 3000);
+
+      // Manual check click event
+      manualCheckBtn.addEventListener('click', () => {
+        manualCheckBtn.disabled = true;
+        manualCheckBtn.textContent = 'Vérification...';
+        
+        fetch(checkUrl)
+          .then(res => res.json())
+          .then(data => {
+            manualCheckBtn.disabled = false;
+            manualCheckBtn.textContent = 'Vérifier manuellement';
+            
+            if (data.status === 'SUCCESSFUL') {
+              clearInterval(pollingInterval);
+              pendingScreen.classList.add('d-none');
+              successScreen.classList.remove('d-none');
+              document.getElementById('manual-check-container').classList.add('d-none');
+              setTimeout(() => { window.location.href = '/dashboard'; }, 1500);
+            } else if (data.status === 'FAILED') {
+              clearInterval(pollingInterval);
+              pendingScreen.classList.add('d-none');
+              failedScreen.classList.remove('d-none');
+            }
+          })
+          .catch(() => {
+            manualCheckBtn.disabled = false;
+            manualCheckBtn.textContent = 'Vérifier manuellement';
+          });
+      });
+    });
+  </script>
+
+@end

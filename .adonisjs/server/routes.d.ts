@@ -10,6 +10,10 @@ export type ScannedRoutes = {
     'session.create': { paramsTuple?: []; params?: {} }
     'session.store': { paramsTuple?: []; params?: {} }
     'dashboard': { paramsTuple?: []; params?: {} }
+    'payment': { paramsTuple?: []; params?: {} }
+    'payment.charge': { paramsTuple?: []; params?: {} }
+    'payment.pending': { paramsTuple?: []; params?: {} }
+    'payment.status': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'session.destroy.get': { paramsTuple?: []; params?: {} }
     'session.destroy': { paramsTuple?: []; params?: {} }
     'api.sync.targets': { paramsTuple?: []; params?: {} }
@@ -20,6 +24,9 @@ export type ScannedRoutes = {
     'new_account.create': { paramsTuple?: []; params?: {} }
     'session.create': { paramsTuple?: []; params?: {} }
     'dashboard': { paramsTuple?: []; params?: {} }
+    'payment': { paramsTuple?: []; params?: {} }
+    'payment.pending': { paramsTuple?: []; params?: {} }
+    'payment.status': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'session.destroy.get': { paramsTuple?: []; params?: {} }
     'api.sync.targets': { paramsTuple?: []; params?: {} }
   }
@@ -28,12 +35,16 @@ export type ScannedRoutes = {
     'new_account.create': { paramsTuple?: []; params?: {} }
     'session.create': { paramsTuple?: []; params?: {} }
     'dashboard': { paramsTuple?: []; params?: {} }
+    'payment': { paramsTuple?: []; params?: {} }
+    'payment.pending': { paramsTuple?: []; params?: {} }
+    'payment.status': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'session.destroy.get': { paramsTuple?: []; params?: {} }
     'api.sync.targets': { paramsTuple?: []; params?: {} }
   }
   POST: {
     'new_account.store': { paramsTuple?: []; params?: {} }
     'session.store': { paramsTuple?: []; params?: {} }
+    'payment.charge': { paramsTuple?: []; params?: {} }
     'session.destroy': { paramsTuple?: []; params?: {} }
     'api.sync': { paramsTuple?: []; params?: {} }
   }

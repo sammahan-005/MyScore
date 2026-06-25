@@ -6,6 +6,7 @@ import { withAuthFinder } from '@adonisjs/auth/mixins/lucid'
 import { column, beforeSave } from '@adonisjs/lucid/orm'
 import crypto from 'node:crypto'
 import env from '#start/env'
+import Subscription from '#models/subscription'
 
 /**
  * User model represents a user in the application.
@@ -35,5 +36,20 @@ export default class User extends compose(UserSchema, withAuthFinder(hash, { uid
    */
   get initials() {
     return this.matricule ? this.matricule.slice(0, 2).toUpperCase() : 'US'
+  }
+
+  /**
+   * Checks if the user has an active subscription.
+   */
+  async hasActiveSubscription(): Promise<boolean> {
+    const activeSub = await Subscription.query()
+      .where('userId', this.id)
+      .first()
+
+    if (!activeSub) {
+      return false
+    }
+
+    return activeSub.hasActiveSubscription()
   }
 }

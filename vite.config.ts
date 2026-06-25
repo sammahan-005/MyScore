@@ -21,5 +21,6 @@ export default defineConfig({
     watch: {
       ignored: ['**/storage/**', '**/tmp/**'],
     },
+    host: '0.0.0.0',
   },
 })

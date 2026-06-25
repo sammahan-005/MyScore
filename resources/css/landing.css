@@ -30,6 +30,10 @@
 
   /* Transitions */
   --ms-transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Status Colors */
+  --ms-green:      #00A63E;
+  --ms-red:        #FB2C36;
 }
 
 /* --------------------------------------------------------------------------
@@ -315,7 +319,7 @@ body {
   font-size: 0.7rem;
   font-weight: 600;
   color: #00763C;
-  background: rgba(0, 166, 62, 0.08);
+  background: color-mix(in srgb, currentColor 10%, transparent);
   padding: 0.2rem 0.6rem;
   border-radius: 20px;
   margin-left: auto;
@@ -324,7 +328,7 @@ body {
 .status-badge .dot {
   width: 6px;
   height: 6px;
-  background: #00A63E;
+  background: currentColor;
   border-radius: 50%;
   animation: pulse-dot 2s infinite;
 }

@@ -6,6 +6,7 @@
 export const controllers = {
   Dashboard: () => import('#controllers/dashboard_controller'),
   NewAccount: () => import('#controllers/new_account_controller'),
+  Payment: () => import('#controllers/payment_controller'),
   Session: () => import('#controllers/session_controller'),
   Sync: () => import('#controllers/sync_controller'),
 }
